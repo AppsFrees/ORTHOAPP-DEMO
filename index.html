@@ -49,9 +49,15 @@
             --color-success-rgb: 33, 128, 141;
             --color-error-rgb: 192, 21, 47;
             
-            --space-4: 4px; --space-8: 8px; --space-12: 12px;
-            --space-16: 16px; --space-20: 20px; --space-24: 24px;
-            --radius-sm: 6px; --radius-base: 8px; --radius-lg: 12px;
+            --space-4: 4px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --radius-sm: 6px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
             --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
@@ -71,29 +77,43 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: var(--font-family-base); background-color: var(--color-background); color: var(--color-text); line-height: 1.5; padding: 10px; }
-
-        .container {
-            width: 100%;
-            max-width: 100vw;
-            margin: 0 auto;
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.5;
             padding: 10px;
-            overflow-x: hidden;
         }
 
         .header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             gap: 12px;
-            margin-bottom: 20px;
             flex-wrap: wrap;
+            margin-bottom: 20px;
         }
 
         .header h1 { font-size: 24px; color: var(--color-primary); }
         .header p { color: var(--color-text-secondary); font-size: 14px; }
 
-        .content-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-24); align-items: start; }
+        .demo-badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(192, 21, 47, 0.10);
+            color: var(--color-error);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: var(--space-24);
+            align-items: start;
+        }
 
         .card {
             background-color: var(--color-surface);
@@ -103,15 +123,38 @@
             margin-bottom: var(--space-24);
         }
 
-        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-20); }
-        .card h3 { font-size: 18px; font-weight: 600; color: var(--color-text); }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-20);
+        }
 
-        .patient-row { display: flex; gap: var(--space-16); align-items: flex-end; margin-bottom: var(--space-16); }
+        .card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .patient-row {
+            display: flex;
+            gap: var(--space-16);
+            align-items: flex-end;
+            margin-bottom: var(--space-16);
+        }
+
         .patient-row .form-group { flex: 1; margin: 0; }
         .patient-row .form-group.small { flex: 0 0 100px; }
 
         .form-group { margin-bottom: var(--space-16); }
-        .form-label { display: block; font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: var(--space-8); }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-8);
+        }
 
         .form-input {
             width: 100%;
@@ -124,11 +167,20 @@
         }
 
         .form-input:focus { outline: none; border-color: var(--color-primary); }
+
         input[type="number"]::-webkit-inner-spin-button,
-        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
         input[type="number"] { -moz-appearance: textfield; }
 
-        .patient-actions { display: flex; gap: var(--space-8); margin-bottom: var(--space-16); }
+        .patient-actions {
+            display: flex;
+            gap: var(--space-8);
+            margin-bottom: var(--space-16);
+        }
 
         .patients-list {
             max-height: 180px;
@@ -151,8 +203,17 @@
 
         .patient-item:hover { background-color: var(--color-bg-1); }
         .patient-info strong { color: var(--color-primary); }
-        .patient-info span { font-size: 12px; color: var(--color-text-secondary); display: block; }
-        .patient-delete { color: var(--color-error); padding: var(--space-4) var(--space-8); cursor: pointer; }
+        .patient-info span {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            display: block;
+        }
+
+        .patient-delete {
+            color: var(--color-error);
+            padding: var(--space-4) var(--space-8);
+            cursor: pointer;
+        }
 
         .backup-row {
             display: flex;
@@ -162,7 +223,11 @@
             border-top: 1px dashed var(--color-border);
         }
 
-        .backup-row button { flex: 1; font-size: 12px; padding: 8px; }
+        .backup-row button {
+            flex: 1;
+            font-size: 12px;
+            padding: 8px;
+        }
 
         .arch-section {
             background: var(--color-bg-1);
@@ -172,8 +237,18 @@
             border: 1px solid var(--color-border);
         }
 
-        .arch-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-16); }
-        .arch-title { font-weight: 600; color: var(--color-primary); font-size: 16px; }
+        .arch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-16);
+        }
+
+        .arch-title {
+            font-weight: 600;
+            color: var(--color-primary);
+            font-size: 16px;
+        }
 
         .space-input-wrapper {
             display: flex;
@@ -215,9 +290,18 @@
             margin: 0 var(--space-4);
         }
 
-        .tooth-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-        .tooth-fdi { font-weight: 700; font-size: 14px; color: var(--color-text); }
-        .tooth-desc { font-size: 10px; color: var(--color-text-secondary); text-align: center; }
+        .tooth-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tooth-fdi {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--color-text);
+        }
 
         .tooth-col input {
             width: 50px;
@@ -239,10 +323,24 @@
             border: 1px solid var(--color-card-border);
         }
 
-        .result-header { display: flex; justify-content: space-between; margin-bottom: var(--space-8); }
-        .result-title { font-size: 13px; color: var(--color-text-secondary); font-weight: 500; }
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-8);
+        }
 
-        .result-value-main { font-size: 24px; font-weight: 700; color: var(--color-text); }
+        .result-title {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        .result-value-main {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
         .result-value-main.positive { color: var(--color-success); }
         .result-value-main.negative { color: var(--color-error); }
         .result-value-main.neutral { color: var(--color-warning); }
@@ -256,7 +354,12 @@
             margin-top: var(--space-12);
         }
 
-        .discrepancy-fill { height: 100%; transition: width 0.3s ease; border-radius: 4px; }
+        .discrepancy-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
         .discrepancy-fill.positive { background-color: var(--color-success); }
         .discrepancy-fill.negative { background-color: var(--color-error); }
         .discrepancy-fill.neutral { background-color: var(--color-warning); }
@@ -269,8 +372,16 @@
             margin-bottom: var(--space-16);
         }
 
-        .recommendation-title { font-size: 13px; font-weight: 600; margin-bottom: var(--space-4); }
-        .recommendation-text { font-size: 14px; color: var(--color-text-secondary); }
+        .recommendation-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+        }
+
+        .recommendation-text {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
 
         .bolton-badge {
             background: var(--color-bg-5);
@@ -281,7 +392,12 @@
             font-weight: 600;
         }
 
-        .bolton-molars-row { display: flex; justify-content: center; gap: var(--space-16); margin-top: var(--space-16); }
+        .bolton-molars-row {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-16);
+            margin-top: var(--space-16);
+        }
 
         .molar-group {
             display: flex;
@@ -300,9 +416,21 @@
             margin-bottom: var(--space-12);
         }
 
-        .bolton-result-item.in-range { background-color: rgba(var(--color-success-rgb), 0.1); border-color: var(--color-success); }
-        .bolton-result-item.out-range { background-color: rgba(var(--color-error-rgb), 0.1); border-color: var(--color-error); }
-        .bolton-value { font-size: 20px; font-weight: 700; margin: 4px 0; }
+        .bolton-result-item.in-range {
+            background-color: rgba(var(--color-success-rgb), 0.1);
+            border-color: var(--color-success);
+        }
+
+        .bolton-result-item.out-range {
+            background-color: rgba(var(--color-error-rgb), 0.1);
+            border-color: var(--color-error);
+        }
+
+        .bolton-value {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 4px 0;
+        }
 
         .btn {
             padding: var(--space-12) var(--space-20);
@@ -318,22 +446,14 @@
             gap: var(--space-8);
         }
 
-        .btn-primary { background-color: var(--color-primary); color: var(--color-btn-primary-text); }
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-btn-primary-text);
+        }
+
         .btn-primary:hover { background-color: var(--color-primary-hover); }
         .btn-primary-full { width: 100%; margin-top: var(--space-16); }
         .btn-secondary { background-color: var(--color-secondary); color: var(--color-text); }
-        .btn-danger { background-color: rgba(var(--color-error-rgb), 0.1); color: var(--color-error); border: 1px solid rgba(var(--color-error-rgb), 0.3); }
-
-        .demo-badge {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 6px 10px;
-            border-radius: 999px;
-            background: rgba(192, 21, 47, 0.10);
-            color: var(--color-error);
-            font-size: 12px;
-            font-weight: 700;
-        }
 
         .print-only { display: none; }
 
@@ -437,7 +557,7 @@
             <div>
                 <h1>OrtoApp Clínico</h1>
                 <p>Cálculo Integral de Discrepancia Dentaria y Análisis de Bolton</p>
-                <span class="demo-badge">VERSIÓN DEMO · 1 solo uso por dispositivo/navegador</span>
+                <span class="demo-badge">VERSIÓN DEMO · Se bloquea después de imprimir el reporte</span>
             </div>
             <div style="display: flex; gap: 8px;">
                 <button class="btn btn-secondary" onclick="loadPermanentExample()">Ejemplo</button>
@@ -472,7 +592,6 @@
                         <input type="text" class="form-input" id="search-patient" placeholder="🔍 Buscar por nombre..." oninput="filterPatients()">
                         <div id="patients-list" class="patients-list"></div>
                     </div>
-
                     <div class="backup-row">
                         <button class="btn btn-secondary" onclick="exportDatabase()">⬇️ Exportar Backup</button>
                         <button class="btn btn-secondary" onclick="triggerDemoImport()">⬆️ Importar Backup</button>
@@ -613,9 +732,8 @@
         }
 
         const STORAGE_KEY = 'ortoAppPatientsDB';
-        const DEMO_LOCK_KEY = 'ortoAppDemoUsedV1';
+        const DEMO_LOCK_KEY = 'ortoAppDemoUsedV2';
         let currentPatientId = null;
-        let demoLockTriggered = false;
 
         window.onload = () => {
             renderPatientsList();
@@ -689,12 +807,8 @@
                     font-family: Inter, sans-serif;
                 ">
                     <h2 style="margin-bottom: 12px; color: #21808d;">Demo finalizada</h2>
-                    <p style="margin-bottom: 10px;">
-                        Ya realizaste un análisis completo en esta versión DEMO.
-                    </p>
-                    <p style="margin-bottom: 18px;">
-                        Para seguir usando la app, solicita la versión completa.
-                    </p>
+                    <p style="margin-bottom: 10px;">Ya generaste un reporte en esta versión DEMO.</p>
+                    <p style="margin-bottom: 18px;">Para seguir usando la app, solicita la versión completa.</p>
                     <button class="btn btn-primary" onclick="alert('Solicita la versión completa por WhatsApp.')">
                         Solicitar versión completa
                     </button>
@@ -703,43 +817,8 @@
             document.body.appendChild(overlay);
         }
 
-        function isAnalysisCompleteForDemo() {
-            const espacioSup = parseFloat(document.getElementById('perm-espacio-sup').value);
-            const espacioInf = parseFloat(document.getElementById('perm-espacio-inf').value);
-
-            let supCount = 0;
-            let infCount = 0;
-
-            for (let i = 1; i <= 10; i++) {
-                const sup = parseFloat(document.getElementById('tooth-sup-' + i).value);
-                const inf = parseFloat(document.getElementById('tooth-inf-' + i).value);
-                if (!isNaN(sup)) supCount++;
-                if (!isNaN(inf)) infCount++;
-            }
-
-            const molSupDer = parseFloat(document.getElementById('bolton-mol-sup-der').value);
-            const molSupIzq = parseFloat(document.getElementById('bolton-mol-sup-izq').value);
-            const molInfDer = parseFloat(document.getElementById('bolton-mol-inf-der').value);
-            const molInfIzq = parseFloat(document.getElementById('bolton-mol-inf-izq').value);
-
-            const discrepancyReady = !isNaN(espacioSup) && !isNaN(espacioInf) && supCount === 10 && infCount === 10;
-            const boltonReady = !isNaN(molSupDer) && !isNaN(molSupIzq) && !isNaN(molInfDer) && !isNaN(molInfIzq);
-
-            return discrepancyReady && boltonReady;
-        }
-
         function triggerDemoImport() {
             showDemoDisabledMessage('Importar backup');
-        }
-
-        function maybeLockDemoAfterFirstFullAnalysis() {
-            if (demoLockTriggered || isDemoLocked()) return;
-            if (!isAnalysisCompleteForDemo()) return;
-
-            demoLockTriggered = true;
-            setTimeout(() => {
-                lockDemo();
-            }, 900);
         }
 
         function nuevoPaciente() {
@@ -852,6 +931,10 @@
             document.getElementById('pr-rec-bolton').innerText = document.getElementById('bolton-summary-text').innerText || 'Faltan datos para conclusión de Bolton.';
 
             window.print();
+
+            setTimeout(() => {
+                lockDemo();
+            }, 800);
         }
 
         function calculatePermanent() {
@@ -897,7 +980,6 @@
             }
 
             document.getElementById('perm-recommendation').textContent = text;
-            maybeLockDemoAfterFirstFullAnalysis();
         }
 
         function updateArchResult(arch, req, disp, count) {
@@ -1001,8 +1083,6 @@
             } else {
                 document.getElementById('bolton-clinical-summary').style.display = 'none';
             }
-
-            maybeLockDemoAfterFirstFullAnalysis();
         }
 
         function generateBoltonSummary(antInRange, totInRange, hasTot) {
@@ -1027,6 +1107,7 @@
                     sumText.innerHTML = '<b>Problema Posterior Localizado:</b> Discrepancia en premolares/molares con sector anterior armónico. Considerar mecánicas de desgaste posterior o cierre asimétrico de espacios.';
                 }
             }
+
             sumBox.style.display = 'block';
         }
 
